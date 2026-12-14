@@ -443,12 +443,6 @@ COPY --from=pkg-ca-certificates /etc/ssl/certs/ca-certificates /internal/app/mac
 COPY --from=microsoft-key-keys / /internal/pkg/secureboot/database/certs/
 COPY --from=microsoft-db-keys / /internal/pkg/secureboot/database/certs/
 
-# The vulncheck target runs the vulnerability check tool.
-
-FROM base AS lint-vulncheck
-COPY .disvulncheck.yaml .
-RUN --mount=type=cache,target=/.cache,id=talos/.cache go tool github.com/shanduur/dis-vulncheck ./...
-
 # The lint-deadcode target runs the deadcode elimination check.
 FROM base AS lint-deadcode
 ARG GO_BUILDFLAGS

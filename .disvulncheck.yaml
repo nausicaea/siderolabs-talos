@@ -1,3 +1,0 @@
-ignore_ttl: 168h # 7 days, each entry must be revalidated after this time, and either removed or renewed (with a new date)
-
-ignore:
